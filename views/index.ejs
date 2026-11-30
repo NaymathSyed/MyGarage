@@ -1,0 +1,135 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<main>
+
+  <!-- Hero Section -->
+  <section class="container text-center py-5">
+
+    <div class="py-5">
+
+      <h1 class="display-3 fw-bold">
+        BUILD YOUR
+        <span class="garage-red">DREAM RIDE.</span>
+      </h1>
+
+      <p class="lead text-secondary mt-4">
+        Welcome to MyGarage, your personal vehicle
+        modification tracker. Manage your cars,
+        track upgrades, and follow your build progress.
+      </p>
+
+      <a href="/vehicles"
+         class="btn btn-danger btn-lg mt-4">
+        Explore Garage
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- Features Section -->
+  <section class="container py-5">
+
+    <div class="text-center mb-5">
+
+      <h2 class="fw-bold">
+        EVERYTHING YOU NEED
+        <span class="garage-red">IN ONE PLACE.</span>
+      </h2>
+
+      <p class="text-secondary">
+        Keep your vehicle builds organized and easy to manage.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+
+        <div class="garage-card text-center">
+
+          <h3 class="garage-red">
+            Vehicle Management
+          </h3>
+
+          <p>
+            Add your vehicles and keep their information
+            organized in one place.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="garage-card text-center">
+
+          <h3 class="garage-red">
+            Modification Tracking
+          </h3>
+
+          <p>
+            Track upgrades, modifications, and
+            costs for each vehicle in your garage.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="garage-card text-center">
+
+          <h3 class="garage-red">
+            Build Progress
+          </h3>
+
+          <p>
+            Monitor your vehicle's progress from
+            stock to a completed custom build.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Call to Action -->
+  <section class="container text-center py-5">
+
+    <h2 class="fw-bold">
+      READY TO START YOUR
+      <span class="garage-red">NEXT BUILD?</span>
+    </h2>
+
+    <p class="text-secondary mt-3">
+      Start tracking your dream garage today.
+    </p>
+
+    <% if (isAdmin) { %>
+
+      <a href="/vehicles/add"
+         class="btn btn-danger btn-lg mt-3">
+        Add Your First Vehicle
+      </a>
+
+    <% } else { %>
+
+      <a href="/vehicles"
+         class="btn btn-danger btn-lg mt-3">
+        Explore Garage
+      </a>
+
+    <% } %>
+
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

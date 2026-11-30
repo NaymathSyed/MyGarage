@@ -1,0 +1,87 @@
+<%- include('../partials/header', { title: 'My Garage' }) %>
+
+<main class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+    <h1>MY <span class="garage-red">GARAGE</span></h1>
+
+    <% if (isAdmin) { %>
+      <a href="/vehicles/add" class="btn btn-danger">
+        + Add Vehicle
+      </a>
+    <% } %>
+
+  </div>
+
+  <% if (vehicles.length === 0) { %>
+    <p>No vehicles added yet.</p>
+  <% } %>
+
+  <div class="row g-4">
+
+    <% vehicles.forEach(vehicle => { %>
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="garage-card">
+
+          <h3>
+            <%= vehicle.year %>
+            <%= vehicle.make %>
+            <%= vehicle.model %>
+          </h3>
+
+          <p>Color: <%= vehicle.color %></p>
+
+          <p>
+            Modification: <%= vehicle.modification %>
+          </p>
+
+          <p>Cost: $<%= vehicle.cost %> CAD</p>
+
+          <p>
+            Status:
+            <span class="garage-red">
+              <%= vehicle.status %>
+            </span>
+          </p>
+
+          <% if (isAdmin) { %>
+
+            <div class="d-flex gap-2 mt-4">
+
+              <a href="/vehicles/edit/<%= vehicle._id %>"
+                 class="btn btn-outline-light">
+                Edit Vehicle
+              </a>
+
+              <form action="/vehicles/delete/<%= vehicle._id %>"
+                    method="POST"
+                    onsubmit="return confirm('Are you sure you want to delete this vehicle?');">
+
+                <input type="hidden"
+                       name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <button type="submit" class="btn btn-danger">
+                  Delete
+                </button>
+
+              </form>
+
+            </div>
+
+          <% } %>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

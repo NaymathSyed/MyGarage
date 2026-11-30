@@ -1,0 +1,87 @@
+<%- include('../partials/header', { title: 'Edit Vehicle' }) %>
+
+<main class="container py-5">
+
+  <h1>EDIT <span class="garage-red">VEHICLE</span></h1>
+
+  <p class="text-secondary mb-4">
+    Update your vehicle information.
+  </p>
+
+  <form action="/vehicles/edit/<%= vehicle._id %>"
+        method="POST"
+        class="garage-form">
+
+    <input type="hidden"
+           name="_csrf"
+           value="<%= csrfToken %>">
+
+    <label class="form-label">Make</label>
+    <input type="text" name="make"
+           value="<%= vehicle.make %>"
+           maxlength="80"
+           class="form-control mb-3" required>
+
+    <label class="form-label">Model</label>
+    <input type="text" name="model"
+           value="<%= vehicle.model %>"
+           maxlength="80"
+           class="form-control mb-3" required>
+
+    <label class="form-label">Year</label>
+    <input type="number" name="year"
+           value="<%= vehicle.year %>"
+           min="1886" max="2100"
+           class="form-control mb-3" required>
+
+    <label class="form-label">Color</label>
+    <input type="text" name="color"
+           value="<%= vehicle.color %>"
+           maxlength="60"
+           class="form-control mb-3" required>
+
+    <label class="form-label">Modification</label>
+    <input type="text" name="modification"
+           value="<%= vehicle.modification %>"
+           maxlength="200"
+           class="form-control mb-3">
+
+    <label class="form-label">Modification Cost (CAD)</label>
+    <input type="number" name="cost"
+           value="<%= vehicle.cost %>"
+           min="0" step="0.01"
+           class="form-control mb-3">
+
+    <label class="form-label">Build Status</label>
+    <select name="status" class="form-select mb-4">
+
+      <option value="Stock"
+        <%= vehicle.status === 'Stock' ? 'selected' : '' %>>
+        Stock
+      </option>
+
+      <option value="In Progress"
+        <%= vehicle.status === 'In Progress' ? 'selected' : '' %>>
+        In Progress
+      </option>
+
+      <option value="Completed"
+        <%= vehicle.status === 'Completed' ? 'selected' : '' %>>
+        Completed
+      </option>
+
+    </select>
+
+    <button type="submit" class="btn btn-danger">
+      Save Changes
+    </button>
+
+    <a href="/vehicles" class="btn btn-secondary">
+      Cancel
+    </a>
+
+  </form>
+
+</main>
+
+<%- include('../partials/footer') %>

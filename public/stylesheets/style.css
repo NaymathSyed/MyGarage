@@ -1,0 +1,215 @@
+body {
+  background-color: #0d0d0d;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.navbar {
+  background-color: #151515;
+  padding: 20px;
+  border-bottom: 2px solid #dc2626;
+}
+
+.navbar-brand {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.navbar-brand span,
+.hero h1 span {
+  color: #ef4444;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #ef4444;
+}
+
+.hero {
+  padding: 130px 20px;
+  background: linear-gradient(135deg, #111111, #400808);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: bold;
+}
+
+.hero-label {
+  color: #ef4444;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.hero .lead {
+  color: #cccccc;
+}
+
+.feature-card {
+  background-color: #1b1b1b;
+  padding: 30px;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  height: 100%;
+}
+
+.feature-card:hover {
+  border-color: #dc2626;
+}
+
+.feature-card h3 {
+  color: #ef4444;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  border-color: #dc2626;
+}
+
+footer {
+  background-color: #151515;
+  color: #aaaaaa;
+  border-top: 1px solid #333333;
+}
+
+/* Add Vehicle form */
+.garage-form {
+  max-width: 650px;
+  background-color: #1b1b1b;
+  padding: 30px;
+  border: 1px solid #333333;
+  border-radius: 12px;
+}
+
+.form-control,
+.form-select {
+  background-color: #252525;
+  border: 1px solid #555555;
+  color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #252525;
+  color: white;
+  border-color: #ef4444;
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #aaaaaa;
+}
+
+/* MyGarage vehicle directory */
+
+.garage-page {
+  background-color: #0b0b0b;
+  color: white;
+  min-height: 100vh;
+}
+
+.garage-red {
+  color: #dc2626;
+}
+
+.garage-card {
+  background-color: #191919;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 25px;
+  height: 100%;
+}
+
+.garage-card h3 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.garage-card p {
+  color: #cccccc;
+  margin-bottom: 12px;
+}
+
+.garage-card:hover {
+  border-color: #dc2626;
+  transition: 0.3s;
+}
+
+/* Shared navigation bar */
+
+.garage-navbar {
+  background-color: #111111;
+  border-bottom: 1px solid #292929;
+  padding: 16px 0;
+}
+
+.garage-logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.garage-logo span {
+  color: #dc2626;
+}
+
+.garage-navbar .nav-link {
+  color: #cccccc;
+  margin-left: 20px;
+}
+
+.garage-navbar .nav-link:hover {
+  color: #dc2626;
+}
+
+/* Shared footer */
+
+.garage-footer {
+  background-color: #111111;
+  border-top: 1px solid #292929;
+  color: #999999;
+}
+
+/* Vehicle forms */
+
+.garage-form {
+  background-color: #191919;
+  padding: 30px;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  max-width: 650px;
+}
+
+.garage-form .form-label {
+  color: #eeeeee;
+}
+
+.garage-form .form-control,
+.garage-form .form-select {
+  background-color: #252525;
+  border: 1px solid #444444;
+  color: white;
+}
+
+.garage-form .form-control:focus,
+.garage-form .form-select:focus {
+  background-color: #252525;
+  color: white;
+  border-color: #dc2626;
+  box-shadow: none;
+}
+
+.garage-form .form-control::placeholder {
+  color: #aaaaaa;
+}
+
+.garage-form .form-select option {
+  background-color: #252525;
+  color: white;
+}

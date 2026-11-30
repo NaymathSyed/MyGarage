@@ -1,0 +1,52 @@
+<%- include('partials/header', { title: 'Admin Login' }) %>
+
+<main class="container py-5">
+
+  <div class="garage-form mx-auto">
+
+    <h1 class="mb-4">
+      ADMIN <span class="garage-red">LOGIN</span>
+    </h1>
+
+    <p class="text-secondary">
+      Enter your administrator password to manage vehicles.
+    </p>
+
+    <% if (error) { %>
+      <div class="alert alert-danger">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST">
+
+      <input type="hidden"
+             name="_csrf"
+             value="<%= csrfToken %>">
+
+      <label class="form-label" for="password">
+        Administrator Password
+      </label>
+
+      <input type="password"
+             id="password"
+             name="password"
+             class="form-control mb-4"
+             autocomplete="current-password"
+             required>
+
+      <button type="submit" class="btn btn-danger">
+        Log In
+      </button>
+
+      <a href="/" class="btn btn-secondary">
+        Cancel
+      </a>
+
+    </form>
+
+  </div>
+
+</main>
+
+<%- include('partials/footer') %>
