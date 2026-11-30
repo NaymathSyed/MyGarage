@@ -1,8 +1,10 @@
 const mongoose = require('mongoose');
 const Vehicle = require('../models/Vehicle');
 
-// Validate data before saving to MongoDB
+// Validate vehicle information before saving
 function validateVehicle(body) {
+
+  // Check and clean text fields
   function text(value, maxLength, required = true) {
     if (typeof value !== 'string') return null;
 
@@ -20,16 +22,19 @@ function validateVehicle(body) {
   const modification = text(body.modification || '', 200, false);
 
   const year = Number(body.year);
+
   const cost = body.cost === '' || body.cost === undefined
     ? 0
     : Number(body.cost);
 
   const statuses = ['Stock', 'In Progress', 'Completed'];
 
+  // Check required text fields
   if (!make || !model || !color || modification === null) {
     return null;
   }
 
+  // Check vehicle year
   if (
     !Number.isInteger(year) ||
     year < 1886 ||
@@ -38,18 +43,21 @@ function validateVehicle(body) {
     return null;
   }
 
+  // Check modification cost (maximum 2 decimal places)
   if (
     !Number.isFinite(cost) ||
     cost < 0 ||
-    Math.round(cost * 100) !== cost * 100
+    Math.abs(cost * 100 - Math.round(cost * 100)) > 1e-7
   ) {
     return null;
   }
 
+  // Check build status
   if (!statuses.includes(body.status)) {
     return null;
   }
 
+  // Return validated vehicle information
   return {
     make,
     model,
@@ -61,7 +69,7 @@ function validateVehicle(body) {
   };
 }
 
-// READ: Show all vehicles
+// READ: Display all vehicles
 exports.getVehicles = async (req, res) => {
   try {
     const vehicles = await Vehicle.find();
@@ -77,14 +85,14 @@ exports.getVehicles = async (req, res) => {
   }
 };
 
-// CREATE: Show add form
+// CREATE: Display the Add Vehicle form
 exports.showAddForm = (req, res) => {
   res.render('vehicles/add', {
     title: 'Add Vehicle'
   });
 };
 
-// CREATE: Save vehicle
+// CREATE: Save a new vehicle
 exports.addVehicle = async (req, res) => {
   try {
     const data = validateVehicle(req.body);
@@ -105,7 +113,7 @@ exports.addVehicle = async (req, res) => {
   }
 };
 
-// UPDATE: Show edit form
+// UPDATE: Display the Edit Vehicle form
 exports.showEditForm = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -129,7 +137,7 @@ exports.showEditForm = async (req, res) => {
   }
 };
 
-// UPDATE: Save changes
+// UPDATE: Save changes to a vehicle
 exports.updateVehicle = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -163,7 +171,7 @@ exports.updateVehicle = async (req, res) => {
   }
 };
 
-// DELETE: Remove vehicle
+// DELETE: Remove a vehicle from MongoDB
 exports.deleteVehicle = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {

@@ -74,6 +74,17 @@ CSRF tokens, and server-side input validation.
 Sensitive environment variables are stored in a
 local .env file and are excluded from GitHub.
 
+## Styling and References
+
+Bootstrap 5.3.3 is used for responsive layout,
+navigation, buttons, and forms.
+
+Bootstrap website:
+https://getbootstrap.com/
+
+Custom styling is implemented in:
+public/stylesheets/style.css
+
 ## Author
 
 Naymath Syed
